@@ -1807,12 +1807,20 @@ Please write a program to randomly generate a list with 5 even numbers between 1
 
 Hints:
 Use random.sample() to generate a list of random values.
-
 Solution:
 ```python
 import random
 print(random.sample([i for i in range(100,201) if i%2==0], 5))
 ```
+Alternative method:
+```python
+import random
+print(random.sample(range(100, 201, 2), 5))
+```
+
+Difference: the solution above first builds a list of the 51 even numbers (`[100, 102, ..., 200]`) by testing each of the 101 numbers from 100 to 200 with `i%2==0`. The alternative uses `range(100, 201, 2)`, which represents the same 51 numbers without building a list or testing any number. With the same random seed, both print the same list.
+
+Property: the output is a list of 5 different even integers, each between 100 and 200 inclusive.
 
 ### Question 80
 Please write a program to randomly generate a list with 5 numbers, which are divisible by 5 and 7 , between 1 and 1000 inclusive.
